@@ -244,6 +244,22 @@ if (-not $SkipSmoke) {
 
     Get-Process CapCut -ErrorAction SilentlyContinue | Stop-Process -Force -ErrorAction SilentlyContinue
     Start-Sleep 2
+
+    # start_capcut.bat in the temp tree created a Desktop shortcut pointing INTO $t.
+    # Remove it, otherwise the user is left with a dead icon after $t is deleted.
+    $desk = [Environment]::GetFolderPath('Desktop')
+    $lnk = Join-Path $desk 'CapCut.lnk'
+    if (Test-Path $lnk) {
+        try {
+            $ws = New-Object -ComObject WScript.Shell
+            $sc = $ws.CreateShortcut($lnk)
+            if ($sc.TargetPath -and $sc.TargetPath.StartsWith($t, [StringComparison]::OrdinalIgnoreCase)) {
+                Remove-Item $lnk -Force -ErrorAction SilentlyContinue
+                Ok "removed Desktop shortcut pointing into the temp test tree"
+            }
+        } catch { }
+    }
+
     if (-not $KeepTestDir) { Remove-Item $t -Recurse -Force -ErrorAction SilentlyContinue }
     Ok "test tree cleaned"
 } else {

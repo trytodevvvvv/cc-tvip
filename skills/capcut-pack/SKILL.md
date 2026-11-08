@@ -250,3 +250,29 @@ Verify bằng script (đã chạy pass):
 | 2 | chạy lại | mtime **không** đổi | ✅ untouched |
 | 3 | cắt `.lnk` còn 100 B rồi chạy | tạo lại | ✅ 977 B, Target đúng |
 | 4 | đếm cửa sổ cmd sau khi chạy | 0 cửa sổ còn sót | ✅ 0 |
+
+## 14. Smoke test của `pack.ps1` để lại shortcut Desktop trỏ vào `%TEMP%`
+
+`pack.ps1` giải nén zip vào `%TEMP%\cc_porttest_<ver>`, chạy `start_capcut.bat`
+ở đó. Lần chạy đầu, bat tạo `Desktop\CapCut.lnk` trỏ vào **thư mục temp**; pack
+xoá temp xong là shortcut chết.
+
+Triệu chứng (đo thật 2026-11-08):
+
+```
+target : C:\Users\<u>\AppData\Local\Temp\cc_porttest_9.7.1.4203\capcut_free\Apps\9.7.1.4203\CapCut.exe
+```
+
+Đã sửa: sau khi kill app, nếu `TargetPath` bắt đầu bằng `$t` (temp tree) thì
+`Remove-Item` luôn `.lnk`. Người dùng chạy `start_capcut.bat` từ cây thật để tạo
+lại shortcut đúng.
+
+Bài học: **smoke test phải dọn mọi side-effect ra ngoài temp** (shortcut, registry,
+file ở Desktop) trước khi xoá temp.
+
+## 15. Workspace & dọn dẹp
+
+Mọi artifact trong `D:\manixmuse` (zip, backup effect, recon, cây app) đều tái tạo
+được, trừ catalog `rp.db`. Bảng chi tiết + lệnh tạo lại + thứ tự phục hồi:
+`capcut-crack\references\workspace.md`. Kiểm tra nhanh bằng
+`capcut-crack\templates\cc_workspace.py --status`.

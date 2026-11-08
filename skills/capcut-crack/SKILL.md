@@ -551,7 +551,7 @@ templates/
   cc_panel_audit.py  audit rp.db/http_cache: panel nào có body, 20k effect id, coverage đĩa
   cc_effect_fetch.py tải + cài gói effect từ item_urls (--panel/--limit/--max-mb, IMG= cho entry ảnh)
   cc_effect_backup.py mirror Cache\effect ra ngoài (--backup/--restore/--status) — chống Clear cache
-  cc_panel_forge.py  tính key panel-info (shape A/B/C, --icon) + chèn body vào cả 5 rp.db
+  cc_workspace.py    bảng "cái gì xoá được / tạo lại bằng lệnh nào" cho D:\manixmuse  cc_panel_forge.py  tính key panel-info (shape A/B/C, --icon) + chèn body vào cả 5 rp.db
   cc_key_reveal.py   patch tạm để lộ JSON trong key (--apply/--status/--restore)
   probe_strings.py   chạy app + điều khiển dialog Export + log theo chuỗi (hook logger,
                      đọc return address thật từ [rsp]); env PROBE_*; live patch/force
@@ -564,4 +564,5 @@ references/
   effects.md         effect "lúc có lúc không": path tuyệt đối, _tmp ZIP, số đo 6 lần export
   catalog.md         panel xoay: catalog/thumbnail/gói effect là 3 hệ thống, số đo CDN
   cache-key.md       rp.db http_cache key: JSON thật + MD5 + suffix (verify 38/38)
+  workspace.md       D:\manixmuse: cái gì xoá được, tạo lại bằng gì, thứ tự phục hồi
 ```
