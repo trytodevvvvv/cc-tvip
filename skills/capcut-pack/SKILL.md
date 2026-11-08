@@ -278,3 +278,8 @@ Mọi artifact trong `D:\manixmuse` (zip, backup effect, recon, cây app) đều
 được, trừ catalog `rp.db`. Bảng chi tiết + lệnh tạo lại + thứ tự phục hồi:
 `capcut-crack\references\workspace.md`. Kiểm tra nhanh bằng
 `capcut-crack\templates\cc_workspace.py --status`.
+
+Bản README viết tay của gói portable (bảng 26 patch, mục captions, giới hạn
+server-side) được lưu tại `references\portable-readme.md` — dùng để dựng lại
+`README.md` trong cây pack nếu cây đó bị xoá. `pack.ps1` giữ nguyên README đang
+có, chỉ regenerate từ template khi truyền `-RegenReadme`.
