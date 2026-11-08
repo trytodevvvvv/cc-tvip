@@ -154,7 +154,7 @@ là một `effect_id` mới được tạo thư mục rồi bắt đầu kéo g�
 
 ## 6. Những gì KHÔNG phải nguyên nhân (đã loại trừ)
 
-- **Không phải patch của mình.** 25 patch không đụng gì tới `ressdk_db`,
+- **Không phải patch của mình.** 26 patch không đụng gì tới `ressdk_db`,
   `Cache\image`, hay HTTP client. Effect đã có trong 282 gói thì bấm là render
   ngay (xem ảnh: `BW Array` đang chạy đúng trên player).
 - **Không phải catalog hết hạn.** `x-expires` trong `cover_url` là

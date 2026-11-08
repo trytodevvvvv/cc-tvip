@@ -315,7 +315,7 @@ File `1107 (2)(14).mp4`, project có filter + text + sticker + transition:
 | audio | aac 44,1 kHz stereo, 172 kbps |
 | duration | 24,752 s / 22,72 MB |
 | tile 4 góc @3s và @12s | **không watermark**, không logo |
-| patch set | 25/25 `ALL OK` trên cả 2 cây |
+| patch set | 26/26 `ALL OK` trên cả 2 cây |
 
 ### Số liệu cache
 

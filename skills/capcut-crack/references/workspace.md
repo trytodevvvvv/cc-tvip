@@ -36,7 +36,7 @@ Xoá 2 thứ, giữ phần không thể tái tạo:
 
 Sau đó: **~2,9 GB**, CapCut không đổi hành vi. Nếu cần thêm chỗ:
 
-- `capcut_free\` xoá được nếu chạy bản cài `%LOCALAPPDATA%\CapCut` (đã patch 25/25)
+- `capcut_free\` xoá được nếu chạy bản cài `%LOCALAPPDATA%\CapCut` (đã patch 26/26)
   và còn zip để giải nén lại.
 - `capcut_backup_localappdata\` xoá được nếu không định `--restore`.
 

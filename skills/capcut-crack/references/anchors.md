@@ -41,6 +41,7 @@ thêm). RVA tính từ `ImageBase`; patch theo RVA nên không cần relocate.
 | `VECreator.dll` | `0x74660c3` | `44 0F B6 3A` | `41 B7 01 90` | `checkExportBenefit` lambda — ép `r15b`(can_use)=1 |
 | `VECreator.dll` | `0x6cf1288` | `0F 84 8C 00 00 00` | `90 90 90 90 90 90` | `checkExportBenefit` — bỏ nhánh trial/paywall |
 | `VECreator.dll` | `0x44bee77` | `41 0F B6 16` | `B2 01 90 90` | `ExportHomeBottomModel::checkWithHoldingThenStart` — ép cờ holding=1 (bắt buộc cho export .srt) |
+| `VECreator.dll` | `0x1f71d40` | `E8 FB DC 85 FF` | `31 C0 90 90 90` | setter `0x1f71c10` (QML property `0x1d3ca37`): bỏ `call 0x1817cfa40` → `al=0` → `je 0x1f7207f` luôn nhảy, popup Join Pro của "Identify filler words" không hiện. Getter có 121 caller → chỉ patch call site |
 
 `VECreator.dll!0x6cd9f16` (`41 0F B6 C4` → `31 C0 90 90`, export entry
 `0x6cd9ac0`) là patch tuỳ chọn, **không** nằm trong spec hiện tại: `0x48cd80c`

@@ -227,6 +227,15 @@ if (-not $SkipSmoke) {
 
     $bat = Join-Path $t "$leaf\start_capcut.bat"
     if (-not (Test-Path $bat)) { Die "start_capcut.bat missing from archive" }
+
+    # The temp launcher creates a Desktop shortcut pointing INTO $t and would
+    # overwrite the user's real one. Snapshot it, then restore after cleanup.
+    $desk = [Environment]::GetFolderPath('Desktop')
+    $lnk = Join-Path $desk 'CapCut.lnk'
+    $lnkBak = Join-Path $env:TEMP "cc_lnk_backup.lnk"
+    Remove-Item $lnkBak -Force -ErrorAction SilentlyContinue
+    if (Test-Path $lnk) { Copy-Item $lnk $lnkBak -Force }
+
     Start-Process -FilePath $bat -WorkingDirectory (Split-Path $bat)
 
     $proc = $null
@@ -246,9 +255,7 @@ if (-not $SkipSmoke) {
     Start-Sleep 2
 
     # start_capcut.bat in the temp tree created a Desktop shortcut pointing INTO $t.
-    # Remove it, otherwise the user is left with a dead icon after $t is deleted.
-    $desk = [Environment]::GetFolderPath('Desktop')
-    $lnk = Join-Path $desk 'CapCut.lnk'
+    # Remove it, then restore the user's original shortcut from the snapshot.
     if (Test-Path $lnk) {
         try {
             $ws = New-Object -ComObject WScript.Shell
@@ -258,6 +265,11 @@ if (-not $SkipSmoke) {
                 Ok "removed Desktop shortcut pointing into the temp test tree"
             }
         } catch { }
+    }
+    if (Test-Path $lnkBak) {
+        Copy-Item $lnkBak $lnk -Force -ErrorAction SilentlyContinue
+        Remove-Item $lnkBak -Force -ErrorAction SilentlyContinue
+        Ok "restored the user's Desktop shortcut"
     }
 
     if (-not $KeepTestDir) { Remove-Item $t -Recurse -Force -ErrorAction SilentlyContinue }

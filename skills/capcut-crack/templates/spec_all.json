@@ -2,33 +2,138 @@
   "app": "Apps/9.7.1.4203",
   "files": {
     "videoeditor.dll": [
-      ["0x163cda0", "c3", "lvve::NewVEWrapper::addWaterMark -> ret (export watermark)"],
-      ["0x163d280", "c3", "addWaterMarkFragment -> ret (per-fragment watermark)"],
-      ["0xfb1620", "32c0c3", "VipDraftManager::IsVipDraft -> false"],
-      ["0xfb1640", "32c0c3", "VipDraftManager::IsVipDraft impl -> false"],
-      ["0xfa47b0", "32c0c3", "AttachmentBusinessControl::is_vip_feature -> false (engine gate)"],
-      ["0xfa47c0", "32c0c3", "AttachmentBusinessControl::is_vip_material -> false (VIP material gate)"],
-      ["0xfa00a0", "31c0c3", "AttachmentBusinessControl::get_vip_feature_pay_status -> 0 (free)"],
-      ["0x112ece0", "31c0c3", "DraftResourcesFetcher::get_draft_vip_feature_list -> no-op"],
-      ["0x1145ea0", "31c0c3", "DraftResourcesFetcher::get_vip_resources -> no-op"],
-      ["0x112eaaa", "4889f0e98a510000", "GetDraftVipResources -> empty list (mov rax,rsi ; jmp epilogue @0x1133c3c)"],
-      ["0xfc4230", "31c0c3", "VipFeaturesFetcher::get_vip_features -> nullptr (kills 'Join Pro to export')"]
+      [
+        "0x163cda0",
+        "c3",
+        "lvve::NewVEWrapper::addWaterMark -> ret (export watermark)"
+      ],
+      [
+        "0x163d280",
+        "c3",
+        "addWaterMarkFragment -> ret (per-fragment watermark)"
+      ],
+      [
+        "0xfb1620",
+        "32c0c3",
+        "VipDraftManager::IsVipDraft -> false"
+      ],
+      [
+        "0xfb1640",
+        "32c0c3",
+        "VipDraftManager::IsVipDraft impl -> false"
+      ],
+      [
+        "0xfa47b0",
+        "32c0c3",
+        "AttachmentBusinessControl::is_vip_feature -> false (engine gate)"
+      ],
+      [
+        "0xfa47c0",
+        "32c0c3",
+        "AttachmentBusinessControl::is_vip_material -> false (VIP material gate)"
+      ],
+      [
+        "0xfa00a0",
+        "31c0c3",
+        "AttachmentBusinessControl::get_vip_feature_pay_status -> 0 (free)"
+      ],
+      [
+        "0x112ece0",
+        "31c0c3",
+        "DraftResourcesFetcher::get_draft_vip_feature_list -> no-op"
+      ],
+      [
+        "0x1145ea0",
+        "31c0c3",
+        "DraftResourcesFetcher::get_vip_resources -> no-op"
+      ],
+      [
+        "0x112eaaa",
+        "4889f0e98a510000",
+        "GetDraftVipResources -> empty list (mov rax,rsi ; jmp epilogue @0x1133c3c)"
+      ],
+      [
+        "0xfc4230",
+        "31c0c3",
+        "VipFeaturesFetcher::get_vip_features -> nullptr (kills 'Join Pro to export')"
+      ]
     ],
     "VECreator.dll": [
-      ["0x4f86880", "32c0c3", "VipManager::isVipFeature -> false (UI VIP gate)"],
-      ["0x4a2b4f0", "31c0c3", "WebReview isVipBlock -> 0"],
-      ["0x31f44d0", "31c0c3", "ExportVipRightsViewModel vipBlock -> 0"],
-      ["0x370d33a", "00", "vipBlock store -> 0"],
-      ["0x48cd80c", "eb", "export precheck branch -> unconditional continue"],
-      ["0x1235560", "b001c3", "AccountQmlContext::isLogin -> true"],
-      ["0x43ce31b", "31c088034883c4205bc3", "ExportWatermarkOptionsViewModel::ReadProperty case1 (isRemoveWatermarkEnable) -> false: hides 'Remove watermark' row so the toggle can never be ON"],
-      ["0x65f7de0", "31c0c3", "config getter 'watermark_hidden' -> false (ignores persisted state)"],
-      ["0x65f7ea0", "31c0c3", "config getter 'watermark_hidden_from_export' -> false (ignores persisted state)"],
-      ["0x1348840", "48c7020000000048c7420800000000c3", "CCAccountLoginDialog entry stub: zeroes the 16-byte functor storage + ret, so every login entry point (pill, Templates, account) is a no-op. C3 lands on the last byte of the original 'lea rbp,[rsp-0x2f]' by design - it never runs."],
-      ["0x13a9faa", "31c0909090", "update-notify gate: 'call ShouldNotifyUpdate' (e8 41 3a 01 00) -> xor eax,eax, so the 'Version update' QML window is never created/shown. Caller at 0x13a9faa tests al then routes to the show branch at 0x13aa03b."],
-      ["0x74660c3", "41b70190", "checkExportBenefit lambda: 'movzx edi,byte ptr [rdx]' (440fb63a) -> 'mov r15b,1 ; nop', forces can_use=r15b=1 for the export benefit check. Required for captions (.srt) export."],
-      ["0x6cf1288", "909090909090", "checkExportBenefit: 'je +0x8c' (0f848c000000) -> 6x nop, kills the trial/benefit-missing branch so the export path never falls into the paywall return."],
-      ["0x44bee77", "b2019090", "ExportHomeBottomModel::checkWithHoldingThenStart: 'movzx eax,byte ptr [rsi]' (410fb616) -> 'mov dl,1 ; nop ; nop', forces the holding/benefit flag byte to 1. Without it a captions-ticked job returns 0 and the 'Network error' dialog is raised."]
+      [
+        "0x4f86880",
+        "32c0c3",
+        "VipManager::isVipFeature -> false (UI VIP gate)"
+      ],
+      [
+        "0x4a2b4f0",
+        "31c0c3",
+        "WebReview isVipBlock -> 0"
+      ],
+      [
+        "0x31f44d0",
+        "31c0c3",
+        "ExportVipRightsViewModel vipBlock -> 0"
+      ],
+      [
+        "0x370d33a",
+        "00",
+        "vipBlock store -> 0"
+      ],
+      [
+        "0x48cd80c",
+        "eb",
+        "export precheck branch -> unconditional continue"
+      ],
+      [
+        "0x1235560",
+        "b001c3",
+        "AccountQmlContext::isLogin -> true"
+      ],
+      [
+        "0x43ce31b",
+        "31c088034883c4205bc3",
+        "ExportWatermarkOptionsViewModel::ReadProperty case1 (isRemoveWatermarkEnable) -> false: hides 'Remove watermark' row so the toggle can never be ON"
+      ],
+      [
+        "0x65f7de0",
+        "31c0c3",
+        "config getter 'watermark_hidden' -> false (ignores persisted state)"
+      ],
+      [
+        "0x65f7ea0",
+        "31c0c3",
+        "config getter 'watermark_hidden_from_export' -> false (ignores persisted state)"
+      ],
+      [
+        "0x1348840",
+        "48c7020000000048c7420800000000c3",
+        "CCAccountLoginDialog entry stub: zeroes the 16-byte functor storage + ret, so every login entry point (pill, Templates, account) is a no-op. C3 lands on the last byte of the original 'lea rbp,[rsp-0x2f]' by design - it never runs."
+      ],
+      [
+        "0x13a9faa",
+        "31c0909090",
+        "update-notify gate: 'call ShouldNotifyUpdate' (e8 41 3a 01 00) -> xor eax,eax, so the 'Version update' QML window is never created/shown. Caller at 0x13a9faa tests al then routes to the show branch at 0x13aa03b."
+      ],
+      [
+        "0x74660c3",
+        "41b70190",
+        "checkExportBenefit lambda: 'movzx edi,byte ptr [rdx]' (440fb63a) -> 'mov r15b,1 ; nop', forces can_use=r15b=1 for the export benefit check. Required for captions (.srt) export."
+      ],
+      [
+        "0x6cf1288",
+        "909090909090",
+        "checkExportBenefit: 'je +0x8c' (0f848c000000) -> 6x nop, kills the trial/benefit-missing branch so the export path never falls into the paywall return."
+      ],
+      [
+        "0x44bee77",
+        "b2019090",
+        "ExportHomeBottomModel::checkWithHoldingThenStart: 'movzx eax,byte ptr [rsi]' (410fb616) -> 'mov dl,1 ; nop ; nop', forces the holding/benefit flag byte to 1. Without it a captions-ticked job returns 0 and the 'Network error' dialog is raised."
+      ],
+      [
+        "0x1f71d40",
+        "31c0909090",
+        "caption 'Identify filler words' gate: call isLocked(+0x60) at 0x1f71d40 (e8 fb dc 85 ff) -> xor eax,eax ; nop x3, so 'je 0x1f7207f' is always taken and the Join-Pro dialog call (0x181d1b460) is never reached from this handler. Getter 0x1817cfa40 has 121 callers -> patch the call site only."
+      ]
     ]
   }
 }

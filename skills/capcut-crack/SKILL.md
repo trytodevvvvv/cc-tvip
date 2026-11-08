@@ -36,7 +36,7 @@ Build khác → đọc `references/rediscovery.md` rồi thay spec, **không** �
 
 ## 1. Bản đồ patch (9.7.1.4203)
 
-**25 patch, 2 DLL** (11 `videoeditor.dll` + 14 `VECreator.dll`). Bảng dưới là thứ tự áp trong `spec_all.json`.
+**26 patch, 2 DLL** (11 `videoeditor.dll` + 15 `VECreator.dll`). Bảng dưới là thứ tự áp trong `spec_all.json`.
 
 | # | File | RVA | Byte | Hàm | Tác dụng |
 |---|---|---|---|---|---|
@@ -65,13 +65,22 @@ Build khác → đọc `references/rediscovery.md` rồi thay spec, **không** �
 | 23 | `VECreator.dll` | `0x74660c3` | `41 B7 01 90` | lambda trong `checkExportBenefit` (`movzx edi,byte ptr [rdx]` → `mov r15b,1 ; nop`) | ép `r15b` (`can_use`) = 1, benefit check không bao giờ thấy "không có quyền" |
 | 24 | `VECreator.dll` | `0x6cf1288` | `90 90 90 90 90 90` | `je +0x8c` trong `checkExportBenefit` | bỏ nhánh trial/benefit-missing → không rơi vào return paywall |
 | 25 | `VECreator.dll` | `0x44bee77` | `B2 01 90 90` | `ExportHomeBottomModel::checkWithHoldingThenStart` (`movzx eax,byte ptr [rsi]` → `mov dl,1 ; nop ; nop`) | ép cờ holding = 1. **Bắt buộc để export phụ đề (.srt)**: captions bật mà thiếu patch này → hàm trả `0` → dialog "Network error" |
+| 26 | `VECreator.dll` | `0x1f71d40` | `31 C0 90 90 90` | trong setter `0x1f71c10` (QML property dispatcher `0x1d3ca37`): `call 0x1817cfa40` (`e8 fb dc 85 ff`, getter `+0x60`) → `xor eax,eax ; nop x3` | bật **Captions → Identify filler words** không còn popup "You're using a Pro feature". `je 0x1f7207f` luôn nhảy nên `call 0x181d1b460` (show dialog, 56 caller) không tới được. Getter `0x1817cfa40` có **121 caller** → chỉ patch call site |
 
-**25 patch tĩnh.** Trước đây 3 patch cuối (#23–25) phải tiêm runtime bằng Frida;
+**26 patch tĩnh.** Trước đây 3 patch (#23–25) phải tiêm runtime bằng Frida;
 nay đã bake thành byte trong cả hai cây (`capcut_free` và `%LOCALAPPDATA%\CapCut`).
 Patch 23/24 là **export benefit gate**, patch 25 là **holding gate của caption** —
 thiếu bất kỳ cái nào thì tick **Captions (export .srt)** → Export sẽ hiện hộp
 thoại `Can't export / Network error. Check your internet connection and try
 again.` và không ghi file nào.
+
+Patch 26 là **UI gate của "Identify filler words"**. Nó chỉ bỏ popup Join Pro:
+setter vẫn ghi `[this+0x40] = 1` và vẫn emit Qt signal (`0x1d76570`, signal index 6).
+Nhận diện filler thật chạy ở pipeline caption (`/lv/v1/audio_subtitle/submit`,
+`TranscriptRecognize::handleFillerResultDirectly`) và còn một cờ cấu hình từ xa
+`filler_word_using_matrix.enable`. Vì vậy patch này **mở được công tắc**, nhưng
+không bảo đảm server trả kết quả filler — muốn biết phải Generate 2 lượt
+(bật/tắt) rồi so dấu trên transcript. Đừng hứa với user là "đã dùng được".
 
 `VECreator.dll!0x6cd9f16` (`41 0F B6 C4` → `31 C0 90 90`, export entry
 `0x6cd9ac0`) **đã bỏ khỏi spec**: `0x48cd80c` chặn paywall sớm hơn và đã verify
@@ -180,7 +189,7 @@ D:\python\python.exe <skill>\templates\cc_patch.py <skill>\templates\spec_all.js
 # 2) nếu cần patch: tắt app rồi áp
 D:\python\python.exe <skill>\templates\cc_patch.py <skill>\templates\spec_all.json --app $APP --kill
 
-# 3) verify lại (exit 0 = đủ 25 patch)
+# 3) verify lại (exit 0 = đủ 26 patch)
 D:\python\python.exe <skill>\templates\cc_patch.py <skill>\templates\spec_all.json --app $APP --verify
 
 # 4) nhãn UI (nếu có đổi) kiểm tra riêng
@@ -537,7 +546,7 @@ watermark, không chặn VIP draft) là phần đã mở.
 ```
 templates/
   cc_patch.py        apply/verify/restore, đọc spec, tự kill app, backup ngoài cây
-  spec_all.json      25 patch của 9.7.1.4203 (sửa file này khi patch đổi)
+  spec_all.json      26 patch của 9.7.1.4203 (sửa file này khi patch đổi)
   cc_label.py        đổi nhãn UI qua Resources\po\*.po (verify/restore, backup ngoài cây)
   cc_qtquick_label.py  pill title bar editor: thêm section .nx + stub QQuickText::setText
                        (heap QString qua fromUtf16, --compare-only/--single-only/--verify)

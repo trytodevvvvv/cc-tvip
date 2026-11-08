@@ -623,7 +623,7 @@ Bằng chứng đo được (2026-11-08, build 9.7.1.4203):
 
 Đừng đi sai đường:
 
-- Đừng patch thêm gì cho panel. 25 patch không chạm `ressdk_db`/`Cache\image`.
+- Đừng patch thêm gì cho panel. 26 patch không chạm `ressdk_db`/`Cache\image`.
 - Đừng xoá `Cache\ressdk_db` (~911 MB) cho "nhẹ" — mất catalog, tải lại 527 trang.
 - Đừng xoá `Cache\image` — mất 1.042 ảnh bìa, xoay lại từ đầu.
 - Đừng chặn `*.ibyteimg.com` — panel trắng ảnh, tệ hơn xoay.
@@ -852,3 +852,35 @@ Mặc định mirror `D:\manixmuse\capcut_effect_backup`, robocopy `/E /XO` nên
 lại chỉ copy phần mới. Quy tắc: **không bấm Clear cache** trong Settings; nếu
 buộc phải dọn thì dọn `SmartCrop`, `program`, `prerender`, `frameThumbnail`,
 tuyệt đối không dọn `effect` / `image` / `ressdk_db`.
+
+## 42. Caption "Identify filler words" — gate nằm ở setter, getter dùng chung 121 chỗ
+
+Toggle này **không** đi qua `VipManager::isVipFeature` (patch 12), nên 25 patch
+đầu vẫn hiện popup "You're using a Pro feature". Đường thật:
+
+```
+QML property dispatcher 0x1d3ca37
+  -> setter 0x1f71c10 (rcx=this, dl=bool)
+       0x1f71d0c  al = feature_flag(obj+0x101)          ; 0 -> bỏ dialog
+       0x1f71d12  singleton -> vtable[+0x60](1) -> bl   ; bl != 0 -> bỏ dialog
+       0x1f71d38  call 0x186e7ad00 -> rcx
+       0x1f71d40  call 0x1817cfa40                      ; byte [rcx+0x60] = cờ khoá
+       0x1f71d45  test al,al ; je 0x1f7207f             ; al==0 -> bỏ dialog
+       0x1f72034  call 0x181d1b460                      ; hiện dialog (56 caller)
+```
+
+Bẫy: `0x1817cfa40` chỉ là getter `movzx eax,[rcx+0x60]; ret` nhưng có **121
+caller**. Patch thân hàm là đổi hành vi toàn bộ các tính năng khác. Đúng phải
+patch **call site** `0x1f71d40` → `31 C0 90 90 90` (xor eax,eax; nop), để
+`je` luôn nhảy qua dialog.
+
+Sau patch: switch vẫn ghi `[this+0x40]=1` và emit Qt signal index 6
+(`0x1d76570` = thunk `QMetaObject::activate`). Tức là **UI thật**, không phải
+nút giả.
+
+**Nhưng đừng hứa là tính năng đã chạy**: nhận diện filler nằm ở pipeline caption
+(`/lv/v1/audio_subtitle/submit`, `/query`, `/process_subtitle`,
+`TranscriptRecognize::handleFillerResultDirectly`) và còn cờ cấu hình từ xa
+`filler_word_using_matrix.enable`. Muốn khẳng định phải Generate 2 lượt
+(bật/tắt) trên cùng clip có từ đệm rồi so dấu trên transcript. Xem thêm
+`SKILL.md` mục 1 (patch 26).

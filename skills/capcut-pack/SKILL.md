@@ -263,12 +263,14 @@ Triệu chứng (đo thật 2026-11-08):
 target : C:\Users\<u>\AppData\Local\Temp\cc_porttest_9.7.1.4203\capcut_free\Apps\9.7.1.4203\CapCut.exe
 ```
 
-Đã sửa: sau khi kill app, nếu `TargetPath` bắt đầu bằng `$t` (temp tree) thì
-`Remove-Item` luôn `.lnk`. Người dùng chạy `start_capcut.bat` từ cây thật để tạo
-lại shortcut đúng.
+Đã sửa (2026-11-09): trước khi chạy smoke test, `pack.ps1` **snapshot**
+`Desktop\CapCut.lnk` sang `%TEMP%\cc_lnk_backup.lnk`; sau khi kill app, nếu
+`TargetPath` bắt đầu bằng `$t` (temp tree) thì xoá `.lnk` đó rồi **restore bản
+snapshot**. Nhờ vậy shortcut thật của người dùng (trỏ `%LOCALAPPDATA%` hoặc cây
+portable) không bị mất.
 
 Bài học: **smoke test phải dọn mọi side-effect ra ngoài temp** (shortcut, registry,
-file ở Desktop) trước khi xoá temp.
+file ở Desktop) trước khi xoá temp — và phải khôi phục trạng thái cũ, không chỉ xoá.
 
 ## 15. Workspace & dọn dẹp
 
