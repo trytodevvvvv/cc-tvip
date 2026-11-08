@@ -1,0 +1,30 @@
+# ---- app trees / backups / caches (binary, >100MB per file) ----
+capcut_free/
+capcut_backup/
+capcut_backup_did/
+capcut_backup_localappdata/
+capcut_effect_backup/
+capcut_tools/
+_backup_ressdk_db_*/
+*.zip
+_backup_hosts_*.txt
+
+# ---- build artifacts / binaries / keys ----
+*.exe
+*.dll
+*.pdb
+*.pem
+*.bak
+*.lib
+*.obj
+*.o
+*.class
+target/
+__pycache__/
+*.pyc
+
+# ---- logs / temp ----
+*.log
+*.tmp
+*.new
+*.dmp

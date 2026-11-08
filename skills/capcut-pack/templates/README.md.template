@@ -1,0 +1,188 @@
+# CapCut PC {{VERSION}} — bản portable, không cần đăng nhập
+
+Bản CapCut PC **{{VERSION}}** đã được patch để chạy vĩnh viễn, không cần đăng
+nhập, không watermark khi xuất video và không bị chặn "bản nháp VIP" khi export.
+
+- Ngày đóng gói: {{DATE}}
+- Dung lượng: {{SIZE}}
+- Kiểm chứng byte trong archive: {{PATCH_COUNT}}/{{PATCH_COUNT}} patch OK
+
+---
+
+## 1. Cách chạy
+
+1. Giải nén cả thư mục ra ổ bất kỳ (đường dẫn có dấu cũng được).
+2. Chạy **`start_capcut.bat`**.
+
+`start_capcut.bat` tự tìm thư mục version có `CapCut.exe` và mở đúng file đó.
+
+> **Đừng** chạy `Apps\CapCut.exe` — đó là launcher/updater, không phải app.
+> Nếu chạy nhầm, app có thể đi kiểm tra cập nhật rồi mở một bản khác.
+
+Yêu cầu: Windows 10/11 64-bit. Lần chạy đầu app tạo dữ liệu người dùng ở
+`%LOCALAPPDATA%\CapCut` (ổ C). Muốn "sạch" thì xoá thư mục đó, app sẽ tạo lại.
+
+---
+
+## 2. Dùng CapCut hằng ngày
+
+**Tạo project**
+
+1. Home → **Create project** (hoặc **New project**).
+2. Kéo video/ảnh vào panel *Media* ở góc trái trên, hoặc bấm **Import**.
+3. Kéo file từ *Media* xuống timeline bên dưới.
+
+**Cắt / chỉnh cơ bản**
+
+- Cắt: đưa playhead tới chỗ cần cắt → bấm **Split** (phím `Ctrl+B`) hoặc kéo mép clip.
+- Xoá đoạn: chọn clip → `Delete`.
+- Đổi tốc độ: chuột phải clip → **Speed** → *Normal / Curve*.
+- Âm thanh: chọn clip → panel phải → **Audio** (volume, fade in/out).
+- Chữ: tab **Text** trên thanh công cụ trên → chọn mẫu → sửa nội dung ở panel phải.
+- Hiệu ứng: tab **Effects** → chọn hiệu ứng → kéo lên timeline (hoặc **Apply**).
+
+**Export**
+
+1. Bấm **Export** ở góc trên-phải.
+2. Chọn: `1080p` (hoặc 4K nếu máy khoẻ), `Frame rate 30`, `Codec H.264` (tương
+   thích tốt nhất) hoặc `HEVC` (nhẹ hơn), `Format MP4`.
+3. Bấm **Export** trong dialog → đợi thanh tiến trình chạy hết.
+4. File nằm ở thư mục hiện trong ô đường dẫn của dialog (mặc định
+   `%USERPROFILE%\Videos` hoặc thư mục bạn chọn lần trước).
+
+> Dialog Export **không** có row "Remove watermark" trong bản này — đúng thiết kế.
+> Watermark đã bị diệt ở tầng engine, không cần bật gì.
+
+**Xuất kèm phụ đề `.srt` (bắt buộc 2 lượt)**
+
+CapCut từ chối một job vừa video vừa phụ đề. Làm 2 lượt, **gõ đúng cùng một tên**:
+
+| Lượt | Video | Captions | Ra file |
+|---|---|---|---|
+| 1 | ✅ tick | ⬜ bỏ tick | `Ten.mp4` |
+| 2 | ⬜ bỏ tick | ✅ tick (Format `SRT`, Encoding `Unicode / UTF-8`) | `Ten.srt` |
+
+- Checkbox **Captions** nằm dưới cùng — phải cuộn dialog xuống mới thấy.
+- Lượt 2 **phải bỏ tick Video**, nếu không sẽ báo `Network error`.
+- Export xong, chính cửa sổ đó biến thành trang **Share** (title vẫn
+  `Export-<tên draft>`). Bấm **Close** rồi mới bấm Export lại được.
+- Nếu tên file đã tồn tại, CapCut thêm `(1)`, `(2)` vào **từng** file nên `.mp4`
+  và `.srt` sẽ lệch tên — dọn file cũ hoặc đặt tên mới trước khi làm 2 lượt.
+
+**Đừng bấm**
+
+- Đừng bấm avatar / pill **Ultra Max Pro** / **Templates** để đăng nhập — form
+  đăng nhập đã bị vô hiệu hoá, bấm chỉ mất thời gian (không có tác dụng gì).
+- Đừng bấm **Update** nếu có, đừng chạy installer bản mới.
+
+---
+
+## 3. Đã patch những gì
+
+Toàn bộ là patch byte tĩnh trên file — không hook DLL, không chạy kèm tool.
+
+{{PATCH_TABLE}}
+
+Ngoài ra:
+
+- `Apps\Configure.ini` — ghim `last_version={{VERSION}}` để app không tự nâng cấp.
+- `Apps\ProductInfo.xml` — `verify enable="0"`.
+- Bộ cập nhật / bộ dò bị vô hiệu hoá bằng cách đổi tên thành `*.exe.disabled`
+  (giữ file, chỉ không chạy): `CapCut-DiffUpgrade.exe`, `hpatchz.exe`,
+  `courgette64.exe`, `VEDetector.exe`.
+
+### Đã kiểm chứng thực tế
+
+- Mở app ở chế độ khách (guest), **không đăng nhập**.
+- Mở project, export 1080p: không paywall, không đòi đăng nhập, không báo
+  "VIP draft".
+- Kiểm tra frame ở đầu / giữa / cuối: **không có watermark CapCut**.
+- Tắt `VEDetector.exe` xong vẫn mở app + mở project + export bình thường.
+- Giải nén từ chính file zip này ra thư mục khác và chạy lại: app lên bình thường.
+
+---
+
+## 4. Hiệu ứng: "lúc có lúc không"
+
+Draft **không** chứa hiệu ứng. Nó chỉ lưu đường dẫn tuyệt đối tới cache của máy
+đã tạo draft:
+
+```
+C:\Users\<user>\AppData\Local\CapCut\User Data\Cache\effect\<effect_id>\<md5>\
+```
+
+Vì vậy có 3 tình huống rất dễ gặp:
+
+1. **Mở project, hiệu ứng không hiện, không báo lỗi gì.** Gói hiệu ứng chưa được
+   giải nén trên máy này (chỉ có file tải `_tmp`) hoặc chưa từng tải về. Project
+   vẫn mở bình thường, chỉ là hiệu ứng mất.
+2. **Cùng một project, lần này có hiệu ứng, lần sau mất.** CapCut chốt việc
+   "hiệu ứng có được nạp hay không" **một lần** lúc mở project. Nếu lúc đó gói
+   đang được kiểm tra lại / tải lại, hiệu ứng bị bỏ im lặng cho **cả phiên** —
+   kể cả lúc export. Không phải lỗi của bạn, cũng không phải lỗi project.
+3. **Copy project sang máy khác thì mất sạch hiệu ứng**, dù máy đó có gói, vì
+   đường dẫn vẫn trỏ tới `C:\Users\<user cũ>\...`.
+
+**Cách xử lý, theo thứ tự**
+
+- **Nhìn preview trước khi bấm Export.** Preview không thấy hiệu ứng thì file
+  xuất ra chắc chắn không có. Đừng export rồi kiểm tra sau.
+- Preview thiếu mà project có: đóng project rồi **mở lại** (phiên mới). Thường
+  là hiệu ứng trở lại.
+- Vẫn thiếu: chạy kiểm tra cache (script `effect_audit.py` đi kèm bộ tool, hoặc
+  nhờ người đóng gói), rồi:
+  - gói còn file `_tmp` → giải nén ra là xong;
+  - chỉ còn `_tmp_dtm.<số>` (file tải dở) hoặc không có gì → mở project, vào tab
+    **Effects**, bấm lại đúng hiệu ứng đó để CapCut tải lại.
+- **Đừng xoá** `%LOCALAPPDATA%\CapCut\User Data\Cache` và đừng bấm "Clear cache":
+  mất gói hiệu ứng của mọi project cũ.
+
+---
+
+## 5. Những gì KHÔNG thể mở client-side
+
+Đây là giới hạn kiến trúc, không phải "patch thiếu":
+
+- **Kho hiệu ứng / filter / sticker / template / nhạc**: danh mục và file tải từ
+  server CapCut, gắn với tài khoản. Máy không vào được CDN sẽ hiện
+  `No internet connection` — không có gì để bật.
+- **Tính năng AIGC**: AI video, AI image, xoá nền AI, digital human, TTS, dịch
+  phụ đề AI, cloud render… chạy trên server và trừ credit tài khoản.
+- **Tài khoản**: đồng bộ cloud, cộng tác, share link vẫn cần đăng nhập thật.
+
+Nói ngắn: phần **chạy trên máy** (dựng, cắt, hiệu ứng có sẵn trong bộ cài,
+export không watermark, không chặn VIP draft) đã mở. Phần **chạy trên server**
+thì không.
+
+---
+
+## 6. Cấu trúc thư mục
+
+```
+{{ROOT_NAME}}\
+├─ start_capcut.bat          ← chạy file này
+├─ README.md
+└─ Apps\
+   ├─ CapCut.exe             ← launcher/updater (đừng chạy)
+   ├─ Configure.ini          ← ghim phiên bản
+   ├─ ProductInfo.xml        ← verify=0
+   └─ {{VERSION}}\           ← app thật
+      ├─ CapCut.exe          ← file được start_capcut.bat gọi
+      ├─ videoeditor.dll     ← đã patch (watermark + VIP draft)
+      ├─ VECreator.dll       ← đã patch (isVipFeature + paywall export)
+      └─ *.exe.disabled      ← updater/detector đã tắt
+```
+
+---
+
+## 7. Lưu ý khi dùng / khi gửi cho người khác
+
+- **Đừng cập nhật**, đừng chạy installer CapCut bản mới: cài đè là mất patch.
+- Đừng copy đè `videoeditor.dll` / `VECreator.dll` từ nguồn khác vào.
+- Nếu Windows Defender báo: đây là file gốc của CapCut bị sửa vài byte, không
+  phải malware; thêm ngoại lệ thư mục là được.
+- Muốn kiểm tra patch còn nguyên: dùng hex editor nhảy tới RVA trong bảng trên,
+  hoặc chạy lại script patch với cùng spec.
+- Gói này không kèm tài khoản, không kèm key, không gọi về server bên thứ ba.
+- Gói **không** kèm `%LOCALAPPDATA%\CapCut` (draft, cache hiệu ứng, setting của
+  máy đóng gói). Người nhận có app sạch, tự tạo project mới.

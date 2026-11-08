@@ -1,0 +1,10 @@
+PyQt5==5.15.11
+curl_cffi==0.15.0b5
+zendriver==0.15.3
+qasync==0.28.0
+aiofiles==25.1.0
+psutil==7.2.2
+py-machineid==0.8.1
+cryptography==46.0.3
+capstone==5.0.9
+pefile==2024.8.26

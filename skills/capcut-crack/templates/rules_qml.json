@@ -1,0 +1,64 @@
+{
+  "rules": [
+    {
+      "kind": "span",
+      "probe": "component CCProButton: Rectangle {",
+      "start": "    component CCProButton: CCProRightInfoView {",
+      "end": "    component CreditSkeleton: Rectangle {",
+      "new": "    component CCProButton: Rectangle {\n        id: ccProSubscribeBtn\n        width: 124\n        height: 22\n        radius: 6\n        color: ccProSubscribeBtnMouseArea.containsMouse ? \"#3B73FF\" : \"#2B63F6\"\n        Text {\n            anchors.centerIn: parent\n            text: \"Ultra Max Pro\"\n            color: \"#FFFFFF\"\n            font: LVFont.ButtonSemibold11\n        }\n        MouseArea {\n            id: ccProSubscribeBtnMouseArea\n            anchors.fill: parent\n            hoverEnabled: true\n            onClicked: {}\n        }\n    }\n\n"
+    },
+    {
+      "kind": "qml",
+      "marker": "property MainTitleSubscribeViewModel viewModel: MainTitleSubscribeViewModel{}",
+      "old": " In the future, you can update the Vimo resource location distribution configuration as needed to open it.",
+      "new": ""
+    },
+    {
+      "kind": "qml",
+      "marker": "property MainTitleSubscribeViewModel viewModel: MainTitleSubscribeViewModel{}",
+      "old": "property string btnText: viewModel.btnText",
+      "new": "property string btnText: \"Ultra Max Pro\""
+    },
+    {
+      "kind": "qml",
+      "marker": "property MainTitleSubscribePopWinViewModel viewModel",
+      "old": "function handleClicked(){",
+      "new": "function handleClicked(){return;"
+    },
+    {
+      "kind": "qml",
+      "marker": "qrc:/HomeScene/resources/\" + (showNotify",
+      "old": "property bool showNotify: !CAPCUT || (UpdateController.notify && !UpdateController.isBeta)",
+      "new": "property bool showNotify: false"
+    },
+    {
+      "kind": "qml",
+      "marker": "qrc:/HomeScene/resources/\" + (showNotify",
+      "old": "visible: (CAPCUT || (UpdateController.hasNewVersion && !GlobalSettings.enableAutoUpdate && !UpdateController.isUpdating)) && !LVSystemInfo.isMobile",
+      "new": "visible: false"
+    },
+    {
+      "kind": "qml",
+      "marker": "qrc:/HomeScene/resources/new_ui/\" + (showNotify",
+      "old": "property bool showNotify: UpdateController.notify && !UpdateController.isBeta && CAPCUT",
+      "new": "property bool showNotify: false"
+    },
+    {
+      "kind": "qml",
+      "marker": "qrc:/HomeScene/resources/new_ui/\" + (showNotify",
+      "old": "property bool showBlueDot: !showNotify && visible && upgradePopupConfigViewModel.showBlueDot",
+      "new": "property bool showBlueDot: false"
+    },
+    {
+      "kind": "qml",
+      "marker": "qrc:/HomeScene/resources/new_ui/\" + (showNotify",
+      "old": "visible: CAPCUT && HomePageViewModel.isVideoTab && !LVSystemInfo.isMobile",
+      "new": "visible: false"
+    },
+    {
+      "kind": "raw",
+      "old": "https://lumi-studio.byteintlapi.com/common/version",
+      "new": "https://lumi-studio.byteintlapi.com/common/versioz"
+    }
+  ]
+}
