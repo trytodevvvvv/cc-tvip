@@ -884,3 +884,80 @@ nút giả.
 `filler_word_using_matrix.enable`. Muốn khẳng định phải Generate 2 lượt
 (bật/tắt) trên cùng clip có từ đệm rồi so dấu trên transcript. Xem thêm
 `SKILL.md` mục 1 (patch 26).
+
+## 43. Popup "CapCut Pro — first month" lúc mở app — KHÔNG tắt được bằng patch tĩnh
+
+Popup splash (`commerce_splash_modal`, 356×486, nút *Purchase*) hiện lúc mở
+app, **thỉnh thoảng** mới thấy. Đã đo đủ để kết luận: đừng thử lại.
+
+### Nó là gì
+
+```
+lynx_config.json:
+  "image_lynx_videocutpc_modal":
+    "videofusion://main/lynx?channel=image_lynx_videocutpc_modal
+     &bundle=pages/commerce_splash_modal/template.js&&window_width=356&&window_height=486"
+
+VECreator.dll strings:
+  commerce_splash_modal
+  cc_free_trial.enable_splash_dialog
+  splash_screen_config.banners
+  splash_screen_test_config.{allow_popup,max_popup_times,popup_time_interval}
+  splash_screen_{popup_times,last_popup_time}
+  [StartUpFeatureIntroDialogModel] splash popup requested
+```
+
+Template lynx được **tải từ CDN** (`sf-fe.capcut.com/obj/capcut-static-sg/...`),
+không phải file tĩnh trong cây cài → sửa file vô nghĩa.
+
+### Vì sao không tắt được
+
+| hướng | kết quả đo |
+|---|---|
+| Sửa `MMKV\settings_json`: `max_popup_times:5` → `0` (26 chỗ, cùng độ dài) | app **ghi đè lại `5`** sau mỗi lần mở (3 lần mở → 3 bản mới) |
+| Sửa `allow_popup:true` → `null` và `enable_splash_dialog:true` → `null` (52 chỗ, 4B→4B) | app **ghi đè lại `true`** — 3 lần mở sinh 3 entry mới |
+| Patch DLL | gate nằm trong **VMProtect** (`.vmp0/.vmp1/.vmp2`) |
+| Chặn hosts | ăn nhưng **mất luôn CDN tải gói effect** (xem #44) |
+
+Chi tiết patch DLL: `StartUpFeatureIntroDialogModel` VA `0x18d13d540` **có đúng
+1 xref** `0x184eaa93e`, nhưng disasm cho thấy đó là **thunk `strcmp` dùng chung**
+(so class-name cho RTTI). Patch chỗ đó = phá RTTI toàn app. Ba chuỗi còn lại
+(`splash popup requested`, `cc_free_trial.enable_splash_dialog`,
+`ReportGlobalLynxPopupEvent close commerce_splash_modal`) có **0 xref** — nằm
+trong vùng virtualize.
+
+Kết luận: `SplashScreenConfig` là **server-controlled** (Gecko/abtest). Sửa local
+bị đồng bộ đè mỗi lần start.
+
+### Cái làm nó "thỉnh thoảng" — throttle của server
+
+```json
+"splash_screen_test_config": {"allow_popup": true, "max_popup_times": 5,
+                              "popup_time_interval": 5}
+```
+
+Tối đa **5 lần**, cách nhau **5 đơn vị**, sau đó tự im. Đây cũng là cách duy
+nhất "tắt" nó: để nó hết quota.
+
+### Bẫy phụ: `settings_json` là MMKV, sửa byte rất dễ hỏng
+
+File 16 MB, header `d4 ed 4d 00`, **một key duy nhất** `key_settings_json`, value
+là JSON blob 636 KB / 917 khoá. Blob đó **hiện diện 26–28 lần** trong file (MMKV
+ghi append). Sửa chuỗi **khác độ dài** (`true`→`false`) là lệch con trỏ → hỏng
+store. Chỉ sửa được khi độ dài không đổi (`5`→`0`, `true`→`null`).
+Backup: `capcut_backup_localappdata\mmkv\settings_json.bak_*`.
+
+## 44. Tải gói effect mới VẪN hoạt động sau toàn bộ patch (đo 2026-11-11)
+
+Nhầm tưởng dễ mắc: "panel_info trả 2009 → chắc không tải được gói". Sai — hai
+host khác nhau:
+
+| host | phục vụ | trạng thái |
+|---|---|---|
+| `api-heycan-pc-sg.capcut.com` `/artist/v1/panel/get_panel_info` | danh mục panel | `ret 2009` khi không token — nhưng **catalog đã nằm trong `rp.db`**, đọc local |
+| `p16-heycan-img-sign-sg.ibyteimg.com` (CDN) | **file gói** (`item_urls`) | **200 OK, md5 khớp, không cần token** |
+
+Đo thật: catalog **24.081 effect** (tăng từ 20.316 → app vẫn cập nhật `rp.db`),
+đĩa 249 gói → tải thử 3 gói chưa có → **cả 3 `ok`**, đĩa thành 252.
+
+Hệ quả: **đừng chặn hosts để diệt popup Pro** — mất luôn CDN, không tải được gói.

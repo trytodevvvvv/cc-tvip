@@ -477,6 +477,21 @@ Muốn biết JSON thật của build khác: `templates/cc_key_reveal.py --apply
 `http_cache.url LIKE '%{%'`, rồi `--restore`. Script tự backup và từ chối
 nếu byte không khớp build.
 
+## 4g. Popup "CapCut Pro — first month" lúc mở app — KHÔNG tắt được
+
+Hiện **thỉnh thoảng**, là `commerce_splash_modal` (lynx template tải từ CDN),
+điều khiển bởi `SplashScreenConfig` **lấy từ server mỗi lần start**.
+
+| hướng | kết quả đo |
+|---|---|
+| sửa `MMKV\settings_json` (`max_popup_times 5→0`, `allow_popup→null`) | app **ghi đè lại từ remote** sau mỗi lần mở |
+| patch DLL | gate nằm trong **VMProtect**; string có xref là thunk `strcmp` dùng chung |
+| chặn hosts | ăn popup nhưng **mất CDN tải gói effect** |
+
+Throttle của server: `max_popup_times: 5`, `popup_time_interval: 5` → tự im sau
+5 lần. Chi tiết + bảng đo đầy đủ: `references/pitfalls.md` #43.
+**Đừng thử lại** — đã trả giá 2 tiếng.
+
 ## 5. Tự động hoá UI (khi phải tự bấm Export)
 
 

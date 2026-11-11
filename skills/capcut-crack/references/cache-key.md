@@ -279,6 +279,16 @@ shuziren2408, ai_clip_shorts, camera-movement, camera_tracking.
 Không có cache (ứng viên của ret 2009/2010): `adjust`, `aigc`, `cc4b_gs_edit`,
 `curve-hsl`, `effects`, `graffiti`, `text-template`.
 
+### 12b. Popup "CapCut Pro" lúc mở app — đã điều tra, không tắt được
+
+Thuộc `commerce_splash_modal` (lynx template tải từ CDN), điều khiển bởi
+`SplashScreenConfig` **lấy từ server** mỗi lần start. Sửa `MMKV\settings_json`
+bị app ghi đè; gate DLL nằm trong VMProtect. Chi tiết đầy đủ + bảng đo:
+`references/pitfalls.md` #43.
+
+Throttle của server: `max_popup_times: 5`, `popup_time_interval: 5` → tự im sau
+5 lần. Đó là cách duy nhất.
+
 ## 12. Nghiệm thu cuối (2026-11-08)
 
 ### Forge round-trip — không chỉ so key, mà ghi thật
